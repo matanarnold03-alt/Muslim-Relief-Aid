@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MRAU - Muslim Relief Aid Uganda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #1a4a2e;
+    --green-mid: #2d6a4f;
+    --green-bright: #3a9a5c;
+    --green-light: #d4edda;
+    --green-pale: #f0faf3;
+    --gold: #c9a84c;
+    --gold-light: #f5e6c0;
+    --white: #ffffff;
+    --off-white: #f8f9f5;
+    --text-dark: #1a2e1e;
+    --text-mid: #4a6352;
+    --text-light: #7a9882;
+    --shadow: 0 4px 24px rgba(26,74,46,0.10);
+    --shadow-lg: 0 12px 48px rgba(26,74,46,0.15);
+    --radius: 16px;
+    --radius-sm: 8px;
+    --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-dark);
+    background: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: var(--white);
+    box-shadow: 0 2px 16px rgba(26,74,46,0.08);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw; height: 68px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px; text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 42px; height: 42px; background: var(--green-dark);
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-family: 'Playfair Display', serif;
+    color: var(--gold); font-size: 15px; letter-spacing: 0.5px;
+  }
+  .nav-logo-text { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--green-dark); }
+  .nav-logo-sub { font-size: 10px; color: var(--text-light); font-weight: 400; display: block; }
+  .nav-links {
+    display: flex; align-items: center; gap: 4px; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; color: var(--text-mid); font-size: 14px; font-weight: 500;
+    padding: 8px 14px; border-radius: var(--radius-sm);
+    transition: var(--transition); white-space: nowrap;
+  }
+  .nav-links a:hover, .nav-links a.active { background: var(--green-light); color: var(--green-dark); }
+  .nav-donate {
+    background: var(--green-dark); color: var(--white) !important;
+    padding: 10px 22px !important; border-radius: 50px !important;
+    font-weight: 600 !important;
+  }
+  .nav-donate:hover { background: var(--green-bright) !important; color: var(--white) !important; }
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer;
+    background: none; border: none; padding: 8px;
+  }
+  .hamburger span { width: 24px; height: 2px; background: var(--green-dark); border-radius: 2px; transition: var(--transition); }
+  .mobile-menu {
+    display: none; position: fixed; top: 68px; left: 0; right: 0; bottom: 0;
+    background: var(--white); z-index: 999; padding: 24px 5vw;
+    overflow-y: auto; flex-direction: column; gap: 4px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    text-decoration: none; color: var(--text-dark); font-size: 18px; font-weight: 500;
+    padding: 14px 16px; border-radius: var(--radius-sm);
+    border-bottom: 1px solid var(--green-light); transition: var(--transition);
+  }
+  .mobile-menu a:hover { background: var(--green-pale); color: var(--green-dark); }
+  .mobile-donate { background: var(--green-dark) !important; color: var(--white) !important; border-radius: 50px !important; border-bottom: none !important; text-align: center; margin-top: 16px; }
+
+  /* ===== PAGES ===== */
+  .page { display: none; padding-top: 68px; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 92vh; background: var(--green-dark);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1400&q=80') center/cover;
+    opacity: 0.18;
+  }
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 20% 50%, rgba(201,168,76,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(58,154,92,0.12) 0%, transparent 50%);
+  }
+  .hero-content {
+    position: relative; z-index: 2; padding: 80px 5vw;
+    max-width: 700px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold); font-size: 12px; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 8px 16px; border-radius: 50px; margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 5vw, 4rem);
+    color: var(--white); line-height: 1.15; font-weight: 900; margin-bottom: 20px;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero p {
+    color: rgba(255,255,255,0.75); font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.7; margin-bottom: 36px; max-width: 540px;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold); color: var(--green-dark);
+    font-weight: 700; font-size: 15px; padding: 14px 28px;
+    border-radius: 50px; text-decoration: none; border: none; cursor: pointer;
+    transition: var(--transition); white-space: nowrap;
+  }
+  .btn-primary:hover { background: #e0b85a; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.35); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--white);
+    font-weight: 600; font-size: 15px; padding: 13px 28px;
+    border-radius: 50px; text-decoration: none; border: 2px solid rgba(255,255,255,0.3);
+    cursor: pointer; transition: var(--transition); white-space: nowrap;
+  }
+  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+  .hero-stats {
+    position: absolute; bottom: 40px; right: 5vw; z-index: 2;
+    display: flex; gap: 24px; flex-wrap: wrap;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.07); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius);
+    padding: 18px 24px; text-align: center;
+  }
+  .hero-stat-num { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 900; color: var(--gold); }
+  .hero-stat-label { font-size: 11px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+  /* ===== SECTION COMMON ===== */
+  section { padding: 80px 5vw; }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--green-bright); margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700; color: var(--green-dark); margin-bottom: 14px; line-height: 1.2;
+  }
+  .section-subtitle { color: var(--text-mid); font-size: 1rem; line-height: 1.7; max-width: 600px; }
+  .section-header { margin-bottom: 50px; }
+  .section-header.center { text-align: center; }
+  .section-header.center .section-subtitle { margin: 0 auto; }
+
+  /* ===== CARDS ===== */
+  .cards-grid { display: grid; gap: 24px; }
+  .cards-grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .cards-grid-4 { grid-template-columns: repeat(4, 1fr); }
+  .cards-grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+  .card {
+    background: var(--white); border-radius: var(--radius);
+    overflow: hidden; box-shadow: var(--shadow);
+    transition: var(--transition); border: 1px solid var(--green-light);
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .card-img { width: 100%; height: 200px; object-fit: cover; }
+  .card-body { padding: 24px; }
+  .card-tag {
+    display: inline-block; background: var(--green-light); color: var(--green-dark);
+    font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 50px; margin-bottom: 10px;
+  }
+  .card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--green-dark); margin-bottom: 8px; }
+  .card p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.65; }
+  .card-footer { padding: 0 24px 20px; display: flex; align-items: center; justify-content: space-between; }
+
+  /* ===== DONATE BUTTON ===== */
+  .btn-donate {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--green-bright); color: var(--white);
+    font-weight: 600; font-size: 13px; padding: 10px 20px;
+    border-radius: 50px; text-decoration: none; border: none; cursor: pointer;
+    transition: var(--transition);
+  }
+  .btn-donate:hover { background: var(--green-dark); transform: scale(1.03); }
+
+  /* ===== ABOUT SECTION ===== */
+  .about-split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .about-img-wrap {
+    position: relative; border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .about-img-wrap img { width: 100%; height: 440px; object-fit: cover; display: block; }
+  .about-badge-over {
+    position: absolute; bottom: 24px; left: 24px;
+    background: var(--gold); color: var(--green-dark);
+    font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900;
+    padding: 16px 20px; border-radius: var(--radius-sm); text-align: center;
+    min-width: 120px;
+  }
+  .about-badge-over span { display: block; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+  .about-content { }
+  .values-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .value-chip {
+    background: var(--green-pale); color: var(--green-dark); font-size: 13px;
+    font-weight: 600; padding: 8px 16px; border-radius: 50px;
+    border: 1px solid var(--green-light);
+  }
+
+  /* ===== PROGRAMS ===== */
+  .program-card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 32px; border: 1px solid var(--green-light);
+    transition: var(--transition); position: relative; overflow: hidden;
+  }
+  .program-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--green-bright), var(--gold));
+  }
+  .program-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .program-icon {
+    width: 52px; height: 52px; background: var(--green-light);
+    border-radius: 14px; display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 18px;
+  }
+  .program-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--green-dark); margin-bottom: 10px; }
+  .program-card p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.65; }
+
+  /* ===== IMPACT STRIP ===== */
+  .impact-strip {
+    background: var(--green-dark); padding: 60px 5vw;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;
+  }
+  .impact-item { text-align: center; }
+  .impact-num {
+    font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900;
+    color: var(--gold); line-height: 1;
+  }
+  .impact-label { font-size: 13px; color: rgba(255,255,255,0.65); margin-top: 6px; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .testimonial-card {
+    background: var(--green-pale); border: 1px solid var(--green-light);
+    border-radius: var(--radius); padding: 32px; position: relative;
+  }
+  .testimonial-card::before { content: '\201C'; font-size: 80px; line-height: 0; color: var(--green-light); font-family: Georgia, serif; position: absolute; top: 30px; left: 24px; }
+  .testimonial-card p { color: var(--text-mid); font-size: 0.95rem; line-height: 1.7; padding-top: 20px; position: relative; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+  .testimonial-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--green-mid); display: flex; align-items: center; justify-content: center;
+    color: var(--white); font-weight: 700; font-size: 16px;
+  }
+  .testimonial-name { font-weight: 600; font-size: 14px; color: var(--green-dark); }
+  .testimonial-role { font-size: 12px; color: var(--text-light); }
+
+  /* ===== SECTION ALTERNATING BG ===== */
+  .bg-pale { background: var(--green-pale); }
+  .bg-dark { background: var(--green-dark); }
+  .bg-dark .section-title, .bg-dark .section-label { color: var(--gold); }
+  .bg-dark .section-subtitle { color: rgba(255,255,255,0.7); }
+
+  /* ===== HERO INNER (sub-pages) ===== */
+  .hero-inner {
+    background: var(--green-dark); padding: 64px 5vw 48px;
+    position: relative; overflow: hidden;
+  }
+  .hero-inner-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1400&q=80') center/cover;
+    opacity: 0.12;
+  }
+  .hero-inner-content { position: relative; z-index: 2; }
+  .hero-inner h1 {
+    font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3.2rem);
+    color: var(--white); font-weight: 900; margin-bottom: 12px;
+  }
+  .hero-inner p { color: rgba(255,255,255,0.7); font-size: 1rem; max-width: 560px; line-height: 1.6; }
+  .breadcrumb {
+    display: flex; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.5); font-size: 13px; margin-bottom: 16px;
+  }
+  .breadcrumb a { color: var(--gold); text-decoration: none; }
+  .breadcrumb-sep { opacity: 0.4; }
+
+  /* ===== MISSION VISION ===== */
+  .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+  .mv-card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 36px; border: 2px solid var(--green-light); text-align: center;
+  }
+  .mv-icon { font-size: 40px; margin-bottom: 16px; }
+  .mv-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--green-dark); margin-bottom: 12px; }
+  .mv-card p { color: var(--text-mid); line-height: 1.7; }
+
+  /* ===== WHERE WE WORK ===== */
+  .where-work { display: flex; align-items: center; gap: 16px; padding: 28px; background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .where-work-icon { font-size: 48px; flex-shrink: 0; }
+
+  /* ===== APPEALS ===== */
+  .appeal-card { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--green-light); transition: var(--transition); }
+  .appeal-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .appeal-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+  .appeal-card-body { padding: 22px; }
+  .appeal-card-body h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--green-dark); margin-bottom: 8px; }
+  .appeal-card-body p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.65; margin-bottom: 16px; }
+  .progress-bar { height: 6px; background: var(--green-light); border-radius: 3px; margin-bottom: 8px; }
+  .progress-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--green-bright), var(--gold)); }
+  .progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-light); margin-bottom: 14px; }
+
+  /* ===== VOLUNTEER FORM ===== */
+  .vol-form { max-width: 720px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--green-dark); margin-bottom: 6px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 12px 16px; border: 1.5px solid var(--green-light);
+    border-radius: var(--radius-sm); font-family: 'DM Sans', sans-serif; font-size: 14px;
+    color: var(--text-dark); background: var(--white); outline: none; transition: var(--transition);
+    appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--green-bright); box-shadow: 0 0 0 3px rgba(58,154,92,0.1); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .btn-submit {
+    background: var(--green-dark); color: var(--white);
+    padding: 14px 36px; border-radius: 50px; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 700;
+    transition: var(--transition); display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-submit:hover { background: var(--green-bright); transform: translateY(-2px); }
+
+  /* ===== BLOG ===== */
+  .blog-card { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--green-light); transition: var(--transition); }
+  .blog-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .blog-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+  .blog-card-body { padding: 24px; }
+  .blog-date { font-size: 12px; color: var(--text-light); margin-bottom: 8px; }
+  .blog-card-body h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--green-dark); margin-bottom: 10px; line-height: 1.35; }
+  .blog-card-body p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.65; margin-bottom: 16px; }
+  .btn-read { color: var(--green-bright); font-weight: 700; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: var(--transition); background: none; border: none; cursor: pointer; }
+  .btn-read:hover { color: var(--green-dark); gap: 8px; }
+
+  /* ===== DONATE PAGE ===== */
+  .donate-layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: start; }
+  .donate-amounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+  .amount-btn {
+    padding: 14px; border: 2px solid var(--green-light); border-radius: var(--radius-sm);
+    background: var(--white); font-family: 'DM Sans', sans-serif; font-size: 15px;
+    font-weight: 700; color: var(--green-dark); cursor: pointer; transition: var(--transition);
+  }
+  .amount-btn:hover, .amount-btn.selected { background: var(--green-dark); border-color: var(--green-dark); color: var(--white); }
+  .bank-details { background: var(--white); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow); }
+  .bank-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--green-light); }
+  .bank-row:last-child { border-bottom: none; }
+  .bank-label { font-size: 13px; color: var(--text-light); }
+  .bank-value { font-weight: 700; color: var(--green-dark); font-size: 14px; text-align: right; max-width: 180px; }
+  .payment-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  .payment-method {
+    background: var(--white); border: 1.5px solid var(--green-light); border-radius: var(--radius-sm);
+    padding: 18px; text-align: center; transition: var(--transition); cursor: pointer;
+  }
+  .payment-method:hover { border-color: var(--green-bright); background: var(--green-pale); }
+  .payment-method-icon { font-size: 28px; margin-bottom: 8px; }
+  .payment-method-name { font-size: 13px; font-weight: 700; color: var(--green-dark); }
+  .payment-method-detail { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--green-dark); color: var(--white); padding: 64px 5vw 0;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 48px; }
+  .footer-brand p { color: rgba(255,255,255,0.6); font-size: 14px; line-height: 1.7; margin-top: 14px; max-width: 280px; }
+  .footer-col h4 { font-weight: 700; font-size: 14px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 14px; transition: var(--transition); }
+  .footer-col ul li a:hover { color: var(--white); padding-left: 4px; }
+  .footer-contact-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+  .footer-contact-icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+  .footer-contact-text { color: rgba(255,255,255,0.65); font-size: 14px; line-height: 1.5; }
+  .footer-social { display: flex; gap: 10px; margin-top: 20px; }
+  .footer-social a {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.65); text-decoration: none; font-size: 15px;
+    transition: var(--transition);
+  }
+  .footer-social a:hover { background: var(--green-bright); border-color: var(--green-bright); color: var(--white); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 20px 0; display: flex; align-items: center;
+    justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+  .footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.45); }
+
+  /* ===== SUBSCRIBE STRIP ===== */
+  .subscribe-strip {
+    background: var(--green-mid); padding: 48px 5vw;
+    display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;
+  }
+  .subscribe-strip h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--white); }
+  .subscribe-strip p { color: rgba(255,255,255,0.75); font-size: 14px; margin-top: 4px; }
+  .subscribe-form { display: flex; gap: 10px; }
+  .subscribe-input {
+    padding: 12px 20px; border: none; border-radius: 50px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    outline: none; min-width: 260px; background: rgba(255,255,255,0.15);
+    color: var(--white); backdrop-filter: blur(4px);
+  }
+  .subscribe-input::placeholder { color: rgba(255,255,255,0.5); }
+  .btn-subscribe {
+    background: var(--gold); color: var(--green-dark); font-weight: 700;
+    font-size: 14px; padding: 12px 24px; border-radius: 50px;
+    border: none; cursor: pointer; transition: var(--transition); white-space: nowrap;
+  }
+  .btn-subscribe:hover { background: #e0b85a; }
+
+  /* ===== FLOATING BUTTONS ===== */
+  .float-btns {
+    position: fixed; bottom: 28px; right: 24px; z-index: 998;
+    display: flex; flex-direction: column; gap: 12px; align-items: flex-end;
+  }
+  .float-wa {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: #25D366; box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; transition: var(--transition); font-size: 26px;
+  }
+  .float-wa:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
+  .float-wa-label {
+    background: var(--green-dark); color: var(--white); font-size: 12px; font-weight: 600;
+    padding: 6px 14px; border-radius: 50px; white-space: nowrap;
+    opacity: 0; transform: translateX(10px); transition: var(--transition);
+    pointer-events: none;
+  }
+  .float-btns:hover .float-wa-label { opacity: 1; transform: translateX(0); }
+
+  /* ===== SOCIAL SIDE (desktop) ===== */
+  .social-side {
+    position: fixed; left: 0; top: 50%; transform: translateY(-50%);
+    z-index: 900; display: flex; flex-direction: column; gap: 0;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0; overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .social-side a {
+    display: flex; align-items: center; justify-content: center;
+    width: 42px; height: 42px; text-decoration: none; font-size: 16px;
+    transition: var(--transition); color: var(--white);
+  }
+  .social-side a:hover { width: 52px; }
+  .social-fb { background: #1877F2; }
+  .social-tw { background: #1DA1F2; }
+  .social-ig { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+  .social-yt { background: #FF0000; }
+  .social-tk { background: #010101; }
+
+  /* ===== CTA SECTION ===== */
+  .cta-section {
+    background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+    padding: 80px 5vw; text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(201,168,76,0.1), transparent 60%);
+  }
+  .cta-section h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--white); margin-bottom: 16px; position: relative; }
+  .cta-section p { color: rgba(255,255,255,0.7); font-size: 1rem; margin-bottom: 32px; position: relative; }
+
+  /* ===== NEWS HERO ===== */
+  .news-featured { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; margin-bottom: 48px; }
+  .news-featured-main { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg); position: relative; }
+  .news-featured-main img { width: 100%; height: 380px; object-fit: cover; display: block; }
+  .news-featured-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(26,74,46,0.95));
+    padding: 40px 28px 28px;
+  }
+  .news-featured-overlay h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--white); margin-bottom: 8px; }
+  .news-featured-overlay p { color: rgba(255,255,255,0.75); font-size: 0.88rem; line-height: 1.6; }
+  .news-side { display: flex; flex-direction: column; gap: 16px; }
+  .news-side-item { display: flex; gap: 14px; padding: 16px; background: var(--white); border-radius: var(--radius-sm); box-shadow: var(--shadow); border: 1px solid var(--green-light); transition: var(--transition); }
+  .news-side-item:hover { box-shadow: var(--shadow-lg); transform: translateX(4px); }
+  .news-side-img { width: 80px; height: 80px; border-radius: var(--radius-sm); object-fit: cover; flex-shrink: 0; }
+  .news-side-body h4 { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--green-dark); margin-bottom: 4px; line-height: 1.3; }
+  .news-side-body p { font-size: 0.82rem; color: var(--text-mid); line-height: 1.5; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .cards-grid-3, .cards-grid-4 { grid-template-columns: 1fr 1fr; }
+    .about-split, .donate-layout, .news-featured, .mv-grid { grid-template-columns: 1fr; }
+    .impact-strip { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .hero-stats { position: static; padding: 0 5vw 40px; }
+    .social-side { display: none; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .cards-grid-3, .cards-grid-4, .cards-grid-2 { grid-template-columns: 1fr; }
+    .impact-strip { grid-template-columns: repeat(2, 1fr); padding: 40px 5vw; }
+    .impact-num { font-size: 2.2rem; }
+    .donate-amounts { grid-template-columns: 1fr 1fr; }
+    .payment-methods { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .subscribe-form { flex-direction: column; }
+    .subscribe-input { min-width: 100%; }
+    .subscribe-strip { flex-direction: column; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; gap: 12px; }
+    section { padding: 48px 5vw; }
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .page.active > * { animation: fadeUp 0.45s ease both; }
+  .page.active > *:nth-child(2) { animation-delay: 0.08s; }
+  .page.active > *:nth-child(3) { animation-delay: 0.16s; }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home')">
+    <div class="nav-logo-icon">MRAU</div>
+    <div>
+      <div class="nav-logo-text">MRAU</div>
+      <span class="nav-logo-sub">Save Humanity</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+    <li><a href="#" onclick="showPage('about')" id="nav-about">About</a></li>
+    <li><a href="#" onclick="showPage('appeals')" id="nav-appeals">Appeals</a></li>
+    <li><a href="#" onclick="showPage('programs')" id="nav-programs">Programs</a></li>
+    <li><a href="#" onclick="showPage('involved')" id="nav-involved">Get Involved</a></li>
+    <li><a href="#" onclick="showPage('blog')" id="nav-blog">Blog</a></li>
+    <li><a href="#" onclick="showPage('donate')" id="nav-donate" class="nav-donate">Donate Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#" onclick="showPage('home');closeMenu()">🏠 Home</a>
+  <a href="#" onclick="showPage('about');closeMenu()">ℹ️ About Us</a>
+  <a href="#" onclick="showPage('appeals');closeMenu()">📢 Appeals</a>
+  <a href="#" onclick="showPage('programs');closeMenu()">📋 Programs</a>
+  <a href="#" onclick="showPage('involved');closeMenu()">🤝 Get Involved</a>
+  <a href="#" onclick="showPage('blog');closeMenu()">📰 Blog / News</a>
+  <a href="#" onclick="showPage('donate');closeMenu()" class="mobile-donate">❤️ Donate Now</a>
+</div>
+
+<!-- ===== SOCIAL SIDE ===== -->
+<div class="social-side">
+  <a href="https://facebook.com" target="_blank" class="social-fb" title="Facebook">f</a>
+  <a href="https://twitter.com" target="_blank" class="social-tw" title="Twitter/X">𝕏</a>
+  <a href="https://instagram.com" target="_blank" class="social-ig" title="Instagram">▣</a>
+  <a href="https://youtube.com" target="_blank" class="social-yt" title="YouTube">▶</a>
+  <a href="https://tiktok.com" target="_blank" class="social-tk" title="TikTok">♪</a>
+</div>
+
+<!-- ===== FLOAT BUTTONS ===== -->
+<div class="float-btns">
+  <a href="https://wa.me/256700000000" target="_blank" class="float-wa" title="WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 32 32" fill="white" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 3C8.82 3 3 8.82 3 16c0 2.36.63 4.58 1.73 6.5L3 29l6.72-1.7A13 13 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.6a10.6 10.6 0 0 1-5.42-1.49l-.38-.23-3.99 1.01 1.04-3.87-.25-.4A10.6 10.6 0 1 1 16 26.6zm5.82-7.94c-.32-.16-1.9-.94-2.19-1.04-.3-.1-.51-.16-.73.16-.22.32-.85 1.04-1.04 1.26-.19.22-.38.24-.7.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.57-1.87-1.76-2.19-.18-.32-.02-.49.14-.65.15-.14.32-.38.48-.57.16-.19.22-.32.32-.54.1-.22.05-.41-.03-.57-.08-.16-.73-1.76-1-2.41-.26-.63-.54-.54-.73-.55h-.62c-.22 0-.57.08-.87.41-.3.32-1.14 1.11-1.14 2.71s1.17 3.14 1.33 3.36c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.9-.78 2.17-1.53.27-.76.27-1.41.19-1.53-.08-.12-.3-.19-.62-.35z"/>
+    </svg>
+  </a>
+</div>
+
+<!-- ==================== PAGE: HOME ==================== -->
+<div id="page-home" class="page active">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-badge">🌙 Muslim Relief Aid Uganda</div>
+      <h1>Your Kindness Gives <span>Hope</span> to Those in Need</h1>
+      <p>We work together to strengthen communities with basic education, essential care, opportunity and lasting support across Eastern Uganda and beyond.</p>
+      <div class="hero-btns">
+        <a href="#" onclick="showPage('donate')" class="btn-primary">❤️ Donate Now</a>
+        <a href="#" onclick="showPage('about')" class="btn-outline">Learn More →</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">5,000+</div><div class="hero-stat-label">Lives Impacted</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">500+</div><div class="hero-stat-label">Volunteers</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">400+</div><div class="hero-stat-label">Families Served</div></div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <section style="background:var(--white); padding:48px 5vw;">
+    <div class="cards-grid cards-grid-2" style="max-width:800px;margin:0 auto;">
+      <div class="card" style="display:flex;align-items:center;gap:20px;padding:28px;flex-direction:row;">
+        <div style="font-size:48px;flex-shrink:0;">🤲</div>
+        <div>
+          <h3 style="font-family:'Playfair Display',serif;margin-bottom:6px;color:var(--green-dark);">Make a Donation</h3>
+          <p style="font-size:0.9rem;color:var(--text-mid);margin-bottom:14px;">Support food, education, healthcare and opportunity for those in need.</p>
+          <a href="#" onclick="showPage('donate')" class="btn-donate">Donate</a>
+        </div>
+      </div>
+      <div class="card" style="display:flex;align-items:center;gap:20px;padding:28px;flex-direction:row;">
+        <div style="font-size:48px;flex-shrink:0;">🙌</div>
+        <div>
+          <h3 style="font-family:'Playfair Display',serif;margin-bottom:6px;color:var(--green-dark);">Become a Volunteer</h3>
+          <p style="font-size:0.9rem;color:var(--text-mid);margin-bottom:14px;">Use your time, skills, and passion to uplift lives and strengthen communities.</p>
+          <a href="#" onclick="showPage('involved')" class="btn-donate">Get Involved</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Snippet -->
+  <section class="bg-pale">
+    <div class="about-split">
+      <div class="about-img-wrap">
+        <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=800&q=80" alt="MRAU Community">
+        <div class="about-badge-over">Est.<span>2020</span></div>
+      </div>
+      <div class="about-content">
+        <div class="section-label">About Us</div>
+        <h2 class="section-title">Muslim Relief Aid Uganda (MRAU)</h2>
+        <p class="section-subtitle" style="margin-bottom:20px;">MRAU is a non-government organisation in Uganda. We envision a self-reliant and sustainable community where vulnerable people thrive through innovative capacity building, humanitarian and psychosocial support.</p>
+        <p style="color:var(--text-mid);font-size:0.9rem;line-height:1.7;margin-bottom:24px;">Projects such as education sponsorship, skills development, sanitation and safe water, relief provision, religious based initiatives and education sponsorship among others are the centre of our services.</p>
+        <p style="font-weight:700;font-size:1.05rem;color:var(--green-dark);margin-bottom:20px;font-style:italic;">"Empower future generations, provide food, water and achieve lasting impact now for our community."</p>
+        <a href="#" onclick="showPage('about')" class="btn-primary" style="background:var(--green-dark);color:var(--white);">Discover More →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Appeals -->
+  <section>
+    <div class="section-header center">
+      <div class="section-label">Appeals</div>
+      <h2 class="section-title">Turning Small Actions into Meaningful Change</h2>
+      <p class="section-subtitle">Uplifting communities, protecting our environment, and building a better future for generations to come.</p>
+    </div>
+    <div class="cards-grid cards-grid-3">
+      <div class="appeal-card">
+        <img src="https://images.unsplash.com/photo-1609220136736-443140cffec6?w=600&q=80" alt="Qurban Program">
+        <div class="appeal-card-body">
+          <span class="card-tag">Qurban</span>
+          <h3>Qurban Program</h3>
+          <p>Distributing Qurban meat to vulnerable families so every community can celebrate with dignity and nourishment.</p>
+          <div class="progress-bar"><div class="progress-fill" style="width:72%"></div></div>
+          <div class="progress-label"><span>UGX 14.4M raised</span><span>72% of goal</span></div>
+          <a href="#" onclick="showPage('donate')" class="btn-donate">❤️ Donate</a>
+        </div>
+      </div>
+      <div class="appeal-card">
+        <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=600&q=80" alt="Water Well">
+        <div class="appeal-card-body">
+          <span class="card-tag">Water</span>
+          <h3>Water Well Construction</h3>
+          <p>Providing clean, safe water access to remote communities that lack basic infrastructure.</p>
+          <div class="progress-bar"><div class="progress-fill" style="width:55%"></div></div>
+          <div class="progress-label"><span>UGX 11M raised</span><span>55% of goal</span></div>
+          <a href="#" onclick="showPage('donate')" class="btn-donate">❤️ Donate</a>
+        </div>
+      </div>
+      <div class="appeal-card">
+        <img src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=600&q=80" alt="Education">
+        <div class="appeal-card-body">
+          <span class="card-tag">Education</span>
+          <h3>Child Sponsorship</h3>
+          <p>Sponsoring school supplies, tuition, and educational empowerment for underprivileged children.</p>
+          <div class="progress-bar"><div class="progress-fill" style="width:88%"></div></div>
+          <div class="progress-label"><span>UGX 17.6M raised</span><span>88% of goal</span></div>
+          <a href="#" onclick="showPage('donate')" class="btn-donate">❤️ Donate</a>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:32px;">
+      <a href="#" onclick="showPage('appeals')" class="btn-primary" style="background:var(--green-dark);color:var(--white);">More Appeals →</a>
+    </div>
+  </section>
+
+  <!-- Programs -->
+  <section class="bg-pale">
+    <div class="section-header center">
+      <div class="section-label">Our Programs</div>
+      <h2 class="section-title">Full Circle Community Development</h2>
+      <p class="section-subtitle">Comprehensive programs providing care, support and opportunity where it matters most.</p>
+    </div>
+    <div class="cards-grid cards-grid-4">
+      <div class="program-card">
+        <div class="program-icon">🆘</div>
+        <h3>Emergency Relief Aid</h3>
+        <p>Rapid response to crises with food, shelter, and essential supplies for affected families.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🌙</div>
+        <h3>Ramadan Programs</h3>
+        <p>Special food drives and community iftars ensuring all families celebrate with dignity.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">📚</div>
+        <h3>Education Empowerment</h3>
+        <p>Scholarships, school materials, and mentorship to keep children in school and thriving.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">💧</div>
+        <h3>Water Well Construction</h3>
+        <p>Building sustainable water infrastructure for communities without clean water access.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:32px;">
+      <a href="#" onclick="showPage('programs')" class="btn-primary" style="background:var(--green-mid);color:var(--white);">Discover All Programs →</a>
+    </div>
+  </section>
+
+  <!-- Impact Numbers -->
+  <div class="impact-strip">
+    <div class="impact-item"><div class="impact-num">5,000+</div><div class="impact-label">Lives Impacted</div></div>
+    <div class="impact-item"><div class="impact-num">500+</div><div class="impact-label">Volunteers</div></div>
+    <div class="impact-item"><div class="impact-num">400+</div><div class="impact-label">Families Served</div></div>
+    <div class="impact-item"><div class="impact-num">$20K+</div><div class="impact-label">Donations Raised</div></div>
+  </div>
+
+  <!-- Testimonials -->
+  <section>
+    <div class="section-header center">
+      <div class="section-label">Testimonials</div>
+      <h2 class="section-title">Heartfelt Stories of Change</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <p>"This organisation changed my life in ways I never imagined. Through their support, I found hope, strength, and a better future for my family. I am forever grateful."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">A</div>
+          <div><div class="testimonial-name">Amina Hassan</div><div class="testimonial-role">Beneficiary, Mbale</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p>"Because of this charity, our community has seen real transformation. From education support to basic needs, they continue to uplift lives every single day."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">M</div>
+          <div><div class="testimonial-name">Muhammad Kato</div><div class="testimonial-role">Community Leader</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p>"Supporting this organisation has been one of the most rewarding decisions I've made. You can truly see the impact of every contribution."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">F</div>
+          <div><div class="testimonial-name">Fatuma Nabirye</div><div class="testimonial-role">Donor & Volunteer</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <h2>Ready to Make a Difference?</h2>
+    <p>Every contribution — no matter the size — brings hope to someone who needs it most.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;">
+      <a href="#" onclick="showPage('donate')" class="btn-primary">❤️ Donate Now</a>
+      <a href="#" onclick="showPage('involved')" class="btn-outline">Volunteer →</a>
+    </div>
+  </div>
+
+  <!-- Subscribe -->
+  <div class="subscribe-strip">
+    <div>
+      <h3>Stay Connected with MRAU</h3>
+      <p>Get updates, news and inspiring stories straight to your inbox.</p>
+    </div>
+    <div class="subscribe-form">
+      <input type="email" class="subscribe-input" placeholder="Your email address">
+      <button class="btn-subscribe">Subscribe Now ✉</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div class="nav-logo-icon">MRAU</div>
+          <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--white);">Muslim Relief Aid Uganda</div>
+        </div>
+        <p>We envision a self-reliant and sustainable community where vulnerable people thrive through innovative capacity building and humanitarian support.</p>
+        <div class="footer-social">
+          <a href="https://facebook.com" target="_blank" title="Facebook">f</a>
+          <a href="https://twitter.com" target="_blank" title="Twitter">𝕏</a>
+          <a href="https://instagram.com" target="_blank" title="Instagram">▣</a>
+          <a href="https://youtube.com" target="_blank" title="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('about')">About Us</a></li>
+          <li><a href="#" onclick="showPage('donate')">Give Donation</a></li>
+          <li><a href="#" onclick="showPage('appeals')">Our Appeals</a></li>
+          <li><a href="#" onclick="showPage('involved')">Get Involved</a></li>
+          <li><a href="#" onclick="showPage('blog')">News & Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Appeals</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('appeals')">Qurban Program</a></li>
+          <li><a href="#" onclick="showPage('appeals')">Mosque Support</a></li>
+          <li><a href="#" onclick="showPage('appeals')">Water Well</a></li>
+          <li><a href="#" onclick="showPage('appeals')">Education Fund</a></li>
+          <li><a href="#" onclick="showPage('appeals')">Ramadan Relief</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get in Touch</h4>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">📍</span>
+          <span class="footer-contact-text">P.O. Box 1234, Mbale, Uganda</span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">📞</span>
+          <span class="footer-contact-text">+256 700 000 000</span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">✉</span>
+          <span class="footer-contact-text">info@giveandbless.org</span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">💬</span>
+          <a href="https://wa.me/256700000000" target="_blank" style="color:rgba(255,255,255,0.65);font-size:14px;">WhatsApp Us</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Muslim Relief Aid Uganda. All rights reserved.</p>
+      <p style="color:rgba(255,255,255,0.35);">Serving Humanity with Compassion</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== PAGE: ABOUT ==================== -->
+<div id="page-about" class="page">
+  <div class="hero-inner">
+    <div class="hero-inner-bg"></div>
+    <div class="hero-inner-content">
+      <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span class="breadcrumb-sep">›</span><span>About Us</span></div>
+      <h1>About MRAU</h1>
+      <p>Learn about our mission, vision, values and the communities we serve across Eastern Uganda.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="about-split">
+      <div class="about-img-wrap">
+        <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=800&q=80" alt="MRAU Work">
+        <div class="about-badge-over">NGO<span>Uganda</span></div>
+      </div>
+      <div class="about-content">
+        <div class="section-label">Who We Are</div>
+        <h2 class="section-title">Muslim Relief Aid Uganda (MRAU)</h2>
+        <p style="color:var(--text-mid);line-height:1.75;margin-bottom:20px;">Muslim Relief Aid Uganda (MRAU) is a non-government organisation in Uganda. We envision a self-reliant and sustainable community where vulnerable people thrive through innovative capacity building, humanitarian and psychosocial support.</p>
+        <p style="color:var(--text-mid);line-height:1.75;margin-bottom:24px;">Projects such as education sponsorship, skills development, sanitation and safe water, relief provision, religious based initiatives and education sponsorship among others are the centre of our services.</p>
+        <div class="section-label" style="margin-bottom:10px;">Core Values</div>
+        <div class="values-list">
+          <span class="value-chip">🤲 Compassion</span>
+          <span class="value-chip">🌍 Service to Humanity</span>
+          <span class="value-chip">☪️ Faith and Unity</span>
+          <span class="value-chip">✅ Integrity</span>
+          <span class="value-chip">🔍 Transparency</span>
+          <span class="value-chip">💪 Empowerment</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-pale">
+    <div class="mv-grid">
+      <div class="mv-card">
+        <div class="mv-icon">🎯</div>
+        <h3>Our Mission</h3>
+        <p>To provide compassionate humanitarian support and sustainable community development inspired by Islamic values.</p>
+      </div>
+      <div class="mv-card">
+        <div class="mv-icon">👁️</div>
+        <h3>Our Vision</h3>
+        <p>A world where every vulnerable family has access to food, education, healthcare, clean water, and hope.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-header">
+      <div class="section-label">Where We Work</div>
+      <h2 class="section-title">Our Reach Across Eastern Uganda</h2>
+      <p class="section-subtitle">At Muslim Relief Aid, we proudly serve vulnerable communities across Eastern Uganda and beyond, reaching families affected by poverty, hunger, lack of education, limited healthcare access, and emergency situations.</p>
+    </div>
+    <div class="where-work" style="margin-bottom:24px;">
+      <div class="where-work-icon">📍</div>
+      <div>
+        <h3 style="font-family:'Playfair Display',serif;color:var(--green-dark);margin-bottom:6px;">Eastern Uganda & Beyond</h3>
+        <p style="color:var(--text-mid);font-size:0.95rem;line-height:1.65;">Through partnerships with local leaders, volunteers, and donors, we bring hope and sustainable support to underserved communities. Our work is currently concentrated in Mbale, Bulambuli, and surrounding districts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-pale">
+    <div class="section-header center">
+      <div class="section-label">Our Work</div>
+      <h2 class="section-title">How We Serve Communities</h2>
+    </div>
+    <div class="cards-grid cards-grid-3">
+      <div class="program-card"><div class="program-icon">🍽️</div><h3>Food & Relief Support</h3><p>Food packages, clean water support, and emergency relief to families facing hardship, especially during Ramadan, Qurban, and times of crisis.</p></div>
+      <div class="program-card"><div class="program-icon">🌙</div><h3>Qurban & Ramadan Programs</h3><p>Organising Qurban meat distribution and Ramadan food drives to support vulnerable families and ensure communities celebrate with dignity.</p></div>
+      <div class="program-card"><div class="program-icon">📚</div><h3>Education Support</h3><p>Assisting children and students through school supplies, sponsorship programs, tuition support, and educational empowerment initiatives.</p></div>
+      <div class="program-card"><div class="program-icon">🏥</div><h3>Healthcare Assistance</h3><p>Supporting access to basic healthcare services, medical outreach programs, and assistance for vulnerable patients in need.</p></div>
+      <div class="program-card"><div class="program-icon">🧒</div><h3>Orphan & Widow Support</h3><p>Providing care, financial assistance, counseling, and livelihood support to orphans, widows, and vulnerable households.</p></div>
+      <div class="program-card"><div class="program-icon">🏘️</div><h3>Community Development</h3><p>Empowering communities through skills training, youth programs, livelihood projects, and sustainable development initiatives.</p></div>
+      <div class="program-card"><div class="program-icon">🙋</div><h3>Volunteer & Donation Programs</h3><p>Connecting donors and volunteers with meaningful opportunities to support charitable causes and make a lasting impact in communities.</p></div>
+    </div>
+  </section>
+
+  <div class="impact-strip">
+    <div class="impact-item"><div class="impact-num">5,000+</div><div class="impact-label">Lives Impacted</div></div>
+    <div class="impact-item"><div class="impact-num">500+</div><div class="impact-label">Volunteers</div></div>
+    <div class="impact-item"><div class="impact-num">400+</div><div class="impact-label">Families Served</div></div>
+    <div class="impact-item"><div class="impact-num">$20K+</div><div class="impact-label">Raised</div></div>
+  </div>
+
+  <div class="subscribe-strip">
+    <div><h3>Stay Connected with MRAU</h3><p>Get updates, news and inspiring stories straight to your inbox.</p></div>
+    <div class="subscribe-form"><input type="email" class="subscribe-input" placeholder="Your email address"><button class="btn-subscribe">Subscribe ✉</button></div>
+  </div>
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><div class="nav-logo-icon">MRAU</div><div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--white);">Muslim Relief Aid Uganda</div></div>
+        <p>Serving vulnerable communities with compassion, dignity, and lasting support across Eastern Uganda.</p>
+        <div class="footer-social"><a href="https://facebook.com" target="_blank">f</a><a href="https://twitter.com" target="_blank">𝕏</a><a href="https://instagram.com" target="_blank">▣</a><a href="https://youtube.com" target="_blank">▶</a></div>
+      </div>
+      <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#" onclick="showPage('about')">About Us</a></li><li><a href="#" onclick="showPage('donate')">Give Donation</a></li><li><a href="#" onclick="showPage('appeals')">Our Appeals</a></li><li><a href="#" onclick="showPage('involved')">Get Involved</a></li><li><a href="#" onclick="showPage('blog')">News & Blog</a></li></ul></div>
+      <div class="footer-col"><h4>Appeals</h4><ul><li><a href="#" onclick="showPage('appeals')">Qurban Program</a></li><li><a href="#" onclick="showPage('appeals')">Mosque Support</a></li><li><a href="#" onclick="showPage('appeals')">Water Well</a></li><li><a href="#" onclick="showPage('appeals')">Education Fund</a></li><li><a href="#" onclick="showPage('appeals')">Ramadan Relief</a></li></ul></div>
+      <div class="footer-col"><h4>Get in Touch</h4><div class="footer-contact-item"><span class="footer-contact-icon">📍</span><span class="footer-contact-text">P.O. Box 1234, Mbale, Uganda</span></div><div class="footer-contact-item"><span class="footer-contact-icon">📞</span><span class="footer-contact-text">+256 700 000 000</span></div><div class="footer-contact-item"><span class="footer-contact-icon">✉</span><span class="footer-contact-text">info@giveandbless.org</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Muslim Relief Aid Uganda. All rights reserved.</p><p style="color:rgba(255,255,255,0.35);">Serving Humanity with Compassion</p></div>
+  </footer>
+</div>
+
+<!-- ==================== PAGE: APPEALS ==================== -->
+<div id="page-appeals" class="page">
+  <div class="hero-inner">
+    <div class="hero-inner-bg"></div>
+    <div class="hero-inner-content">
+      <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span class="breadcrumb-sep">›</span><span>Appeals</span></div>
+      <h1>Our Appeals</h1>
+      <p>Turning small actions into meaningful change — uplifting communities, protecting our environment, and building a better future for generations to come.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-header center">
+      <div class="section-label">Active Appeals</div>
+      <h2 class="section-title">Support a Cause That Matters</h2>
+    </div>
+    <div class="cards-grid cards-grid-3">
+      <div class="appeal-card">
+        <img src="https://images.unsplash.com/photo-1609220136736-443140cffec6?w=600&q=80" alt="Qurban">
+        <div class="appeal-card-body">
+          <span class="card-tag">🌙 Qurban</span>
+          <h3>Qurban Program</h3>
+          <p>Distributing Qurban meat to the most vulnerable families so every community can celebrate Eid with dignity and nourishment.</p>
+          <div class="progress-bar"><div class="progress-fill" style="width:72%"></div></div>
+          <div class="progress-label"><span>UGX 14.4M raised</span><span>72% of goal</span></div>
+          <a href="#" onclick="showPage('donate')" class="btn-donate">❤️ Donate Now</a>
+        </div>
+      </div>
+      <div class="appeal-card">
+        <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=600&q=80" alt="Water">
+        <div class="appeal-card-body">
+          <span class="card-tag">💧 Water</span>
+          <h3>Water Well Construction</h3>
+          <p>Providing clean, safe water access to remote communities that lack basic water infrastructure.</p>
+          <div class="progress-bar"><div class="progress-fill" style="width:55%"></div></div>
+          <div class="progress-label"><span>UGX 11M raised</span><span>55% of goal</span></div>
+          <a href="#" onclick="showPage('donate')" class="btn-donate">❤️ Donate Now</a>
+        </div>
+      </div>
+      <div class="appeal-card">
+        <img src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=600&q=80" alt="Education">
+        <div class="appeal-card-body">
+          <span class="card-tag">📚 Education</span>
+          <h3>Child Sponsorship</h3>
+          <p>Sponsoring school supplies, tuition and educational empowerment for underprivileged children across Eastern Uganda.</p>
+          <div class="progress-bar"><div class="progress-fill" style="width:88%"></div></div>
+          <div class="progress-label"><span>UGX 17.6M raised</span><span>88% of goal</span></div>
+          <a href="#" onclick="showPage('donate')" class="btn-donate">❤️ Donate Now</a>
+        </div>
+      </div>
+      <div class="appeal-card">
+        <img src="https://images.unsplash.com/photo-1560178406-6a89f8ebe71d?w=600&q=80" alt="Mosque">
+        <div class="appeal-card-body">
+          <span class="card-tag">🕌 Mosque</span>
+          <h3>Mosque Construction</h3>
+          <p>Supporting the construction and restoration of mosques in underserved communities to serve as centers of worship and learning.</p>
+          <div class="progress-bar"><div class="progress-fill" style="width:40%"></div></div>
+          <div class="progress-label"><span>UGX 8M raised</span><span>40% of goal</span></div>
+          <a href="#" onclick="showPage('donate')" class="btn-donate">❤️ Donate Now</a>
+        </div>
+      </div>
+      <div class="appeal-card">
+        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&q=80" alt="Emergency">
+        <div class="appeal-card-body">
+          <span class="card-tag">🆘 Emergency</span>
+          <h3>Emergency Relief Fund</h3>
+          <p>Rapid response to natural disasters, floods, and humanitarian crises affecting vulnerable communities.</p>
+          <div class="progress-bar"><div class="progress-fill" style="width:62%"></div></div>
+          <div class="progress-label"><span>UGX 12.4M raised</span><span>62% of goal</span></div>
+          <a href="#" onclick="showPage('donate')" class="btn-donate">❤️ Donate Now</a>
+        </div>
+      </div>
+      <div class="appeal-card">
+        <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&q=80" alt="Healthcare">
+        <div class="appeal-card-body">
+          <span class="card-tag">🏥 Health</span>
+          <h3>Medical Outreach</h3>
+          <p>Providing medical care and health services to communities with limited access to healthcare facilities.</p>
+          <div class="progress-bar"><div class="progress-fill" style="width:35%"></div></div>
+          <div class="progress-label"><span>UGX 7M raised</span><span>35% of goal</span></div>
+          <a href="#" onclick="showPage('donate')" class="btn-donate">❤️ Donate Now</a>
+        </div>
+      </div>
+      <div class="appeal-card">
+        <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=600&q=80" alt="Orphan">
+        <div class="appeal-card-body">
+          <span class="card-tag">🧒 Orphan</span>
+          <h3>Orphan Support</h3>
+          <p>Providing care, counseling, education, and livelihood support to orphans and widows across our communities.</p>
+          <div class="progress-bar"><div class="progress-fill" style="width:78%"></div></div>
+          <div class="progress-label"><span>UGX 15.6M raised</span><span>78% of goal</span></div>
+          <a href="#" onclick="showPage('donate')" class="btn-donate">❤️ Donate Now</a>
+        </div>
+      </div>
+      <div class="appeal-card">
+        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&q=80" alt="Ramadan">
+        <div class="appeal-card-body">
+          <span class="card-tag">🌙 Ramadan</span>
+          <h3>Ramadan Food Drive</h3>
+          <p>Ensuring families across Eastern Uganda have iftar meals and essential food parcels throughout the holy month.</p>
+          <div class="progress-bar"><div class="progress-fill" style="width:95%"></div></div>
+          <div class="progress-label"><span>UGX 19M raised</span><span>95% of goal</span></div>
+          <a href="#" onclick="showPage('donate')" class="btn-donate">❤️ Donate Now</a>
+        </div>
+      </div>
+      <div class="appeal-card">
+        <img src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=600&q=80" alt="Skills">
+        <div class="appeal-card-body">
+          <span class="card-tag">💼 Skills</span>
+          <h3>Skills Development</h3>
+          <p>Vocational training and skills programs to empower youth and women with sustainable livelihoods.</p>
+          <div class="progress-bar"><div class="progress-fill" style="width:48%"></div></div>
+          <div class="progress-label"><span>UGX 9.6M raised</span><span>48% of goal</span></div>
+          <a href="#" onclick="showPage('donate')" class="btn-donate">❤️ Donate Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="subscribe-strip"><div><h3>Stay Connected with MRAU</h3><p>Get updates and inspiring stories straight to your inbox.</p></div><div class="subscribe-form"><input type="email" class="subscribe-input" placeholder="Your email address"><button class="btn-subscribe">Subscribe ✉</button></div></div>
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><div class="nav-logo-icon">MRAU</div><div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--white);">Muslim Relief Aid Uganda</div></div><p>Serving vulnerable communities with compassion, dignity, and lasting support across Eastern Uganda.</p><div class="footer-social"><a href="https://facebook.com" target="_blank">f</a><a href="https://twitter.com" target="_blank">𝕏</a><a href="https://instagram.com" target="_blank">▣</a><a href="https://youtube.com" target="_blank">▶</a></div></div>
+      <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#" onclick="showPage('about')">About Us</a></li><li><a href="#" onclick="showPage('donate')">Give Donation</a></li><li><a href="#" onclick="showPage('appeals')">Our Appeals</a></li><li><a href="#" onclick="showPage('involved')">Get Involved</a></li><li><a href="#" onclick="showPage('blog')">News & Blog</a></li></ul></div>
+      <div class="footer-col"><h4>Appeals</h4><ul><li><a href="#" onclick="showPage('appeals')">Qurban Program</a></li><li><a href="#" onclick="showPage('appeals')">Mosque Support</a></li><li><a href="#" onclick="showPage('appeals')">Water Well</a></li><li><a href="#" onclick="showPage('appeals')">Education Fund</a></li><li><a href="#" onclick="showPage('appeals')">Ramadan Relief</a></li></ul></div>
+      <div class="footer-col"><h4>Get in Touch</h4><div class="footer-contact-item"><span class="footer-contact-icon">📍</span><span class="footer-contact-text">P.O. Box 1234, Mbale, Uganda</span></div><div class="footer-contact-item"><span class="footer-contact-icon">📞</span><span class="footer-contact-text">+256 700 000 000</span></div><div class="footer-contact-item"><span class="footer-contact-icon">✉</span><span class="footer-contact-text">info@giveandbless.org</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Muslim Relief Aid Uganda. All rights reserved.</p><p style="color:rgba(255,255,255,0.35);">Serving Humanity with Compassion</p></div>
+  </footer>
+</div>
+
+<!-- ==================== PAGE: PROGRAMS ==================== -->
+<div id="page-programs" class="page">
+  <div class="hero-inner">
+    <div class="hero-inner-bg"></div>
+    <div class="hero-inner-content">
+      <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span class="breadcrumb-sep">›</span><span>Programs</span></div>
+      <h1>Our Programs</h1>
+      <p>Full circle youth development programs providing shelter, education, care, and opportunity with passion and compassion.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-header center">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Comprehensive Community Programs</h2>
+      <p class="section-subtitle">Bringing hope and support to forgotten communities worldwide through targeted, sustainable programs.</p>
+    </div>
+    <div class="cards-grid cards-grid-3">
+      <div class="program-card">
+        <div class="program-icon">🆘</div>
+        <h3>Emergency Relief Aid</h3>
+        <p>Rapid deployment of food, clean water, shelter, medical support and essential items during emergencies, floods, droughts and crises affecting vulnerable families.</p>
+        <div style="margin-top:16px;"><a href="#" onclick="showPage('donate')" class="btn-donate">Support This →</a></div>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🌙</div>
+        <h3>Ramadan Programs</h3>
+        <p>Special Ramadan food drives, iftar meals, and community support programs ensuring all families can observe and celebrate the holy month with dignity.</p>
+        <div style="margin-top:16px;"><a href="#" onclick="showPage('donate')" class="btn-donate">Support This →</a></div>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">📚</div>
+        <h3>Education Empowerment</h3>
+        <p>Scholarships, school supplies distribution, tuition support, and mentorship programs keeping children in school and building the next generation of leaders.</p>
+        <div style="margin-top:16px;"><a href="#" onclick="showPage('donate')" class="btn-donate">Support This →</a></div>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">💧</div>
+        <h3>Water Well Construction</h3>
+        <p>Drilling, constructing and maintaining water wells in communities without access to clean water, reducing waterborne diseases and improving quality of life.</p>
+        <div style="margin-top:16px;"><a href="#" onclick="showPage('donate')" class="btn-donate">Support This →</a></div>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🏥</div>
+        <h3>Healthcare Assistance</h3>
+        <p>Mobile medical clinics, outreach programs, medicine provision, and support for vulnerable patients accessing basic healthcare services.</p>
+        <div style="margin-top:16px;"><a href="#" onclick="showPage('donate')" class="btn-donate">Support This →</a></div>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🧒</div>
+        <h3>Orphan & Widow Support</h3>
+        <p>Providing holistic care, financial assistance, psychological counselling and livelihood support to orphans, widows and vulnerable single-parent households.</p>
+        <div style="margin-top:16px;"><a href="#" onclick="showPage('donate')" class="btn-donate">Support This →</a></div>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🏘️</div>
+        <h3>Community Development</h3>
+        <p>Skills training workshops, youth entrepreneurship programs, livelihood projects and sustainable development initiatives that build long-term community resilience.</p>
+        <div style="margin-top:16px;"><a href="#" onclick="showPage('donate')" class="btn-donate">Support This →</a></div>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🕌</div>
+        <h3>Religious Programs</h3>
+        <p>Mosque construction and restoration, Islamic education support, Quran learning programs, and faith-based community initiatives.</p>
+        <div style="margin-top:16px;"><a href="#" onclick="showPage('donate')" class="btn-donate">Support This →</a></div>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🙋</div>
+        <h3>Volunteer Programs</h3>
+        <p>Connecting passionate individuals with meaningful volunteer opportunities across our programs to drive positive change in communities.</p>
+        <div style="margin-top:16px;"><a href="#" onclick="showPage('involved')" class="btn-donate">Volunteer →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <h2>Bring Hope to Forgotten Communities</h2>
+    <p>Your support enables us to run these life-changing programs for those who need it most.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;">
+      <a href="#" onclick="showPage('donate')" class="btn-primary">❤️ Donate Now</a>
+      <a href="#" onclick="showPage('involved')" class="btn-outline">Volunteer With Us →</a>
+    </div>
+  </div>
+
+  <div class="subscribe-strip"><div><h3>Stay Connected with MRAU</h3><p>Get updates and inspiring stories straight to your inbox.</p></div><div class="subscribe-form"><input type="email" class="subscribe-input" placeholder="Your email address"><button class="btn-subscribe">Subscribe ✉</button></div></div>
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><div class="nav-logo-icon">MRAU</div><div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--white);">Muslim Relief Aid Uganda</div></div><p>Serving vulnerable communities with compassion, dignity, and lasting support across Eastern Uganda.</p><div class="footer-social"><a href="https://facebook.com" target="_blank">f</a><a href="https://twitter.com" target="_blank">𝕏</a><a href="https://instagram.com" target="_blank">▣</a><a href="https://youtube.com" target="_blank">▶</a></div></div>
+      <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#" onclick="showPage('about')">About Us</a></li><li><a href="#" onclick="showPage('donate')">Give Donation</a></li><li><a href="#" onclick="showPage('appeals')">Our Appeals</a></li><li><a href="#" onclick="showPage('involved')">Get Involved</a></li><li><a href="#" onclick="showPage('blog')">News & Blog</a></li></ul></div>
+      <div class="footer-col"><h4>Appeals</h4><ul><li><a href="#" onclick="showPage('appeals')">Qurban Program</a></li><li><a href="#" onclick="showPage('appeals')">Mosque Support</a></li><li><a href="#" onclick="showPage('appeals')">Water Well</a></li><li><a href="#" onclick="showPage('appeals')">Education Fund</a></li><li><a href="#" onclick="showPage('appeals')">Ramadan Relief</a></li></ul></div>
+      <div class="footer-col"><h4>Get in Touch</h4><div class="footer-contact-item"><span class="footer-contact-icon">📍</span><span class="footer-contact-text">P.O. Box 1234, Mbale, Uganda</span></div><div class="footer-contact-item"><span class="footer-contact-icon">📞</span><span class="footer-contact-text">+256 700 000 000</span></div><div class="footer-contact-item"><span class="footer-contact-icon">✉</span><span class="footer-contact-text">info@giveandbless.org</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Muslim Relief Aid Uganda. All rights reserved.</p><p style="color:rgba(255,255,255,0.35);">Serving Humanity with Compassion</p></div>
+  </footer>
+</div>
+
+<!-- ==================== PAGE: GET INVOLVED ==================== -->
+<div id="page-involved" class="page">
+  <div class="hero-inner">
+    <div class="hero-inner-bg"></div>
+    <div class="hero-inner-content">
+      <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span class="breadcrumb-sep">›</span><span>Get Involved</span></div>
+      <h1>Get Involved</h1>
+      <p>Join our mission by offering your time, skills, and compassion. Be the change — uplift lives, strengthen communities, and create lasting impact.</p>
+    </div>
+  </div>
+
+  <section>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px;">
+      <div class="program-card" style="text-align:center;">
+        <div class="program-icon" style="margin:0 auto 16px;">🙌</div>
+        <h3>Volunteer With Us</h3>
+        <p>Offer your time and skills to make a real difference in the lives of vulnerable people. Volunteers support outreach, events, and programs.</p>
+        <div style="margin-top:16px;"><a href="#vol-form" class="btn-donate">Apply Now →</a></div>
+      </div>
+      <div class="program-card" style="text-align:center;">
+        <div class="program-icon" style="margin:0 auto 16px;">❤️</div>
+        <h3>Make a Donation</h3>
+        <p>Every contribution makes a real difference. Support our appeals and programs to transform lives across Eastern Uganda.</p>
+        <div style="margin-top:16px;"><a href="#" onclick="showPage('donate')" class="btn-donate">Donate Now →</a></div>
+      </div>
+    </div>
+
+    <div id="vol-form">
+      <div class="section-label">Volunteer Application</div>
+      <h2 class="section-title">Join Our Team of Change-Makers</h2>
+      <p class="section-subtitle" style="margin-bottom:32px;">Fill in the form below and one of our team members will reach out to discuss how you can contribute.</p>
+
+      <div class="vol-form">
+        <div class="form-row">
+          <div class="form-group"><label>Full Name *</label><input type="text" placeholder="Enter your full name"></div>
+          <div class="form-group"><label>Email Address *</label><input type="email" placeholder="your@email.com"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Nationality</label><input type="text" placeholder="Your nationality"></div>
+          <div class="form-group"><label>Gender</label><select><option value="">Select gender</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Contact / Phone *</label><input type="tel" placeholder="+256 700 000 000"></div>
+          <div class="form-group"><label>Date of Birth</label><input type="date"></div>
+        </div>
+        <div class="form-group"><label>Skills / Interests</label><input type="text" placeholder="e.g. Teaching, Healthcare, Fundraising, Social Media..."></div>
+        <div class="form-group"><label>Why do you want to Volunteer with Us?</label><textarea placeholder="Tell us about your motivation and how you'd like to contribute..."></textarea></div>
+        <button class="btn-submit" onclick="handleVolunteer(event)">🙌 Submit Application</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-pale">
+    <div class="section-header center">
+      <div class="section-label">Why Volunteer?</div>
+      <h2 class="section-title">Make a Lasting Impact</h2>
+    </div>
+    <div class="cards-grid cards-grid-3">
+      <div class="program-card"><div class="program-icon">🌍</div><h3>Community Impact</h3><p>Directly contribute to uplifting lives and transforming communities across Eastern Uganda.</p></div>
+      <div class="program-card"><div class="program-icon">🤝</div><h3>Build Connections</h3><p>Join a network of passionate volunteers and community leaders committed to positive change.</p></div>
+      <div class="program-card"><div class="program-icon">📈</div><h3>Grow Your Skills</h3><p>Gain hands-on experience in community development, humanitarian work, and project management.</p></div>
+    </div>
+  </section>
+
+  <div class="subscribe-strip"><div><h3>Stay Connected with MRAU</h3><p>Get updates and inspiring stories straight to your inbox.</p></div><div class="subscribe-form"><input type="email" class="subscribe-input" placeholder="Your email address"><button class="btn-subscribe">Subscribe ✉</button></div></div>
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><div class="nav-logo-icon">MRAU</div><div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--white);">Muslim Relief Aid Uganda</div></div><p>Serving vulnerable communities with compassion, dignity, and lasting support across Eastern Uganda.</p><div class="footer-social"><a href="https://facebook.com" target="_blank">f</a><a href="https://twitter.com" target="_blank">𝕏</a><a href="https://instagram.com" target="_blank">▣</a><a href="https://youtube.com" target="_blank">▶</a></div></div>
+      <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#" onclick="showPage('about')">About Us</a></li><li><a href="#" onclick="showPage('donate')">Give Donation</a></li><li><a href="#" onclick="showPage('appeals')">Our Appeals</a></li><li><a href="#" onclick="showPage('involved')">Get Involved</a></li><li><a href="#" onclick="showPage('blog')">News & Blog</a></li></ul></div>
+      <div class="footer-col"><h4>Appeals</h4><ul><li><a href="#" onclick="showPage('appeals')">Qurban Program</a></li><li><a href="#" onclick="showPage('appeals')">Mosque Support</a></li><li><a href="#" onclick="showPage('appeals')">Water Well</a></li><li><a href="#" onclick="showPage('appeals')">Education Fund</a></li><li><a href="#" onclick="showPage('appeals')">Ramadan Relief</a></li></ul></div>
+      <div class="footer-col"><h4>Get in Touch</h4><div class="footer-contact-item"><span class="footer-contact-icon">📍</span><span class="footer-contact-text">P.O. Box 1234, Mbale, Uganda</span></div><div class="footer-contact-item"><span class="footer-contact-icon">📞</span><span class="footer-contact-text">+256 700 000 000</span></div><div class="footer-contact-item"><span class="footer-contact-icon">✉</span><span class="footer-contact-text">info@giveandbless.org</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Muslim Relief Aid Uganda. All rights reserved.</p><p style="color:rgba(255,255,255,0.35);">Serving Humanity with Compassion</p></div>
+  </footer>
+</div>
+
+<!-- ==================== PAGE: BLOG ==================== -->
+<div id="page-blog" class="page">
+  <div class="hero-inner">
+    <div class="hero-inner-bg"></div>
+    <div class="hero-inner-content">
+      <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span class="breadcrumb-sep">›</span><span>Blog & News</span></div>
+      <h1>MRAU News — Serving Humanity</h1>
+      <p>Turning small actions into meaningful change — uplifting communities, protecting our environment, and building a better future for generations to come.</p>
+    </div>
+  </div>
+
+  <section>
+    <!-- Featured -->
+    <div class="news-featured">
+      <div class="news-featured-main">
+        <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=900&q=80" alt="Featured">
+        <div class="news-featured-overlay">
+          <span class="card-tag" style="margin-bottom:12px;">Child Sponsorship</span>
+          <h2>Distributing Scholastic Materials at Bukhalu Primary School</h2>
+          <p>We are at Bukhalu Primary School in Bulambuli District, orienting Health Committees in line with the Parish Development Model (PDM) structure to strengthen community-led malaria prevention and response at parish level.</p>
+          <div style="margin-top:14px;font-size:12px;color:rgba(255,255,255,0.5);">📅 May 2025 &nbsp;·&nbsp; 📍 Bulambuli District</div>
+        </div>
+      </div>
+      <div class="news-side">
+        <div class="news-side-item">
+          <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=200&q=80" alt="" class="news-side-img">
+          <div class="news-side-body">
+            <span class="blog-date">📅 April 2025</span>
+            <h4>Ramadan Relief Distribution Reaches 500 Families</h4>
+            <p>Food parcels and essentials delivered across 12 villages in Eastern Uganda during the holy month.</p>
+          </div>
+        </div>
+        <div class="news-side-item">
+          <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=200&q=80" alt="" class="news-side-img">
+          <div class="news-side-body">
+            <span class="blog-date">📅 March 2025</span>
+            <h4>New Water Well Completed in Pallisa District</h4>
+            <p>Over 300 residents now have access to clean, safe drinking water thanks to donor support.</p>
+          </div>
+        </div>
+        <div class="news-side-item">
+          <img src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=200&q=80" alt="" class="news-side-img">
+          <div class="news-side-body">
+            <span class="blog-date">📅 February 2025</span>
+            <h4>Youth Skills Training Graduates 80 Young People</h4>
+            <p>Tailoring, carpentry, and computing skills empowering youth to build sustainable livelihoods.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blog Grid -->
+    <div class="section-header">
+      <div class="section-label">Latest Stories</div>
+      <h2 class="section-title">More from the Field</h2>
+    </div>
+    <div class="cards-grid cards-grid-3">
+      <div class="blog-card">
+        <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=600&q=80" alt="">
+        <div class="blog-card-body">
+          <div class="blog-date">📅 May 15, 2025 &nbsp;·&nbsp; Education</div>
+          <h3>Child Sponsorship: Distributing Scholastic Materials</h3>
+          <p>Orienting Health Committees at Bukhalu Primary School to strengthen community-led malaria prevention and response.</p>
+          <button class="btn-read">Read More →</button>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&q=80" alt="">
+        <div class="blog-card-body">
+          <div class="blog-date">📅 April 28, 2025 &nbsp;·&nbsp; Relief</div>
+          <h3>Ramadan 2025: Feeding Families Across Eastern Uganda</h3>
+          <p>Our Ramadan food drive reached over 500 vulnerable families, providing essential nutrition during the holy month.</p>
+          <button class="btn-read">Read More →</button>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=600&q=80" alt="">
+        <div class="blog-card-body">
+          <div class="blog-date">📅 March 10, 2025 &nbsp;·&nbsp; Water</div>
+          <h3>Clean Water Changes Everything: Pallisa Water Well Project</h3>
+          <p>The completion of our 5th water well brings clean water to 300+ residents who previously walked miles daily.</p>
+          <button class="btn-read">Read More →</button>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=600&q=80" alt="">
+        <div class="blog-card-body">
+          <div class="blog-date">📅 January 22, 2025 &nbsp;·&nbsp; Skills</div>
+          <h3>Youth Empowerment: Skills Training Graduation Ceremony</h3>
+          <p>80 young people from Mbale and Sironko graduated with vocational skills to build sustainable futures.</p>
+          <button class="btn-read">Read More →</button>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&q=80" alt="">
+        <div class="blog-card-body">
+          <div class="blog-date">📅 December 5, 2024 &nbsp;·&nbsp; Health</div>
+          <h3>Medical Outreach Reaches Remote Communities in Bulambuli</h3>
+          <p>Our mobile clinic provided free consultations and medication to over 200 patients in underserved villages.</p>
+          <button class="btn-read">Read More →</button>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img src="https://images.unsplash.com/photo-1609220136736-443140cffec6?w=600&q=80" alt="">
+        <div class="blog-card-body">
+          <div class="blog-date">📅 July 18, 2024 &nbsp;·&nbsp; Qurban</div>
+          <h3>Eid al-Adha: Qurban Meat Distributed to 400 Families</h3>
+          <p>This year's Qurban program ensured 400 families celebrated Eid with nutritious meat and community joy.</p>
+          <button class="btn-read">Read More →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="subscribe-strip"><div><h3>Stay Connected with MRAU</h3><p>Get updates and inspiring stories straight to your inbox.</p></div><div class="subscribe-form"><input type="email" class="subscribe-input" placeholder="Your email address"><button class="btn-subscribe">Subscribe ✉</button></div></div>
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><div class="nav-logo-icon">MRAU</div><div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--white);">Muslim Relief Aid Uganda</div></div><p>Serving vulnerable communities with compassion, dignity, and lasting support across Eastern Uganda.</p><div class="footer-social"><a href="https://facebook.com" target="_blank">f</a><a href="https://twitter.com" target="_blank">𝕏</a><a href="https://instagram.com" target="_blank">▣</a><a href="https://youtube.com" target="_blank">▶</a></div></div>
+      <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#" onclick="showPage('about')">About Us</a></li><li><a href="#" onclick="showPage('donate')">Give Donation</a></li><li><a href="#" onclick="showPage('appeals')">Our Appeals</a></li><li><a href="#" onclick="showPage('involved')">Get Involved</a></li><li><a href="#" onclick="showPage('blog')">News & Blog</a></li></ul></div>
+      <div class="footer-col"><h4>Appeals</h4><ul><li><a href="#" onclick="showPage('appeals')">Qurban Program</a></li><li><a href="#" onclick="showPage('appeals')">Mosque Support</a></li><li><a href="#" onclick="showPage('appeals')">Water Well</a></li><li><a href="#" onclick="showPage('appeals')">Education Fund</a></li><li><a href="#" onclick="showPage('appeals')">Ramadan Relief</a></li></ul></div>
+      <div class="footer-col"><h4>Get in Touch</h4><div class="footer-contact-item"><span class="footer-contact-icon">📍</span><span class="footer-contact-text">P.O. Box 1234, Mbale, Uganda</span></div><div class="footer-contact-item"><span class="footer-contact-icon">📞</span><span class="footer-contact-text">+256 700 000 000</span></div><div class="footer-contact-item"><span class="footer-contact-icon">✉</span><span class="footer-contact-text">info@giveandbless.org</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Muslim Relief Aid Uganda. All rights reserved.</p><p style="color:rgba(255,255,255,0.35);">Serving Humanity with Compassion</p></div>
+  </footer>
+</div>
+
+<!-- ==================== PAGE: DONATE ==================== -->
+<div id="page-donate" class="page">
+  <div class="hero-inner">
+    <div class="hero-inner-bg"></div>
+    <div class="hero-inner-content">
+      <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span class="breadcrumb-sep">›</span><span>Give Donation</span></div>
+      <h1>Give Hope, Share a Blessing</h1>
+      <p>Your generosity transforms lives. Every donation — large or small — makes a real difference to vulnerable families across Eastern Uganda.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="donate-layout">
+      <div>
+        <div class="section-label">Make a Donation</div>
+        <h2 class="section-title">Choose Your Giving Amount</h2>
+        <p style="color:var(--text-mid);margin-bottom:28px;">Select an amount or enter your own. All donations go directly to our programs.</p>
+
+        <div class="donate-amounts">
+          <button class="amount-btn" onclick="selectAmount(this, 'UGX 10,000')">UGX 10,000</button>
+          <button class="amount-btn" onclick="selectAmount(this, 'UGX 25,000')">UGX 25,000</button>
+          <button class="amount-btn selected" onclick="selectAmount(this, 'UGX 50,000')">UGX 50,000</button>
+          <button class="amount-btn" onclick="selectAmount(this, 'UGX 100,000')">UGX 100,000</button>
+          <button class="amount-btn" onclick="selectAmount(this, 'UGX 250,000')">UGX 250,000</button>
+          <button class="amount-btn" onclick="selectAmount(this, 'custom')">Custom</button>
+        </div>
+
+        <div class="form-group" id="custom-amount-wrap" style="display:none;">
+          <label>Enter Amount (UGX)</label>
+          <input type="number" placeholder="e.g. 75000" style="font-size:18px;font-weight:700;">
+        </div>
+
+        <div class="form-group"><label>Select a Program (Optional)</label>
+          <select>
+            <option value="">Any Program — Where Needed Most</option>
+            <option>Emergency Relief Aid</option>
+            <option>Qurban Program</option>
+            <option>Water Well Construction</option>
+            <option>Education / Child Sponsorship</option>
+            <option>Ramadan Programs</option>
+            <option>Healthcare Assistance</option>
+            <option>Orphan & Widow Support</option>
+            <option>Mosque Construction</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group"><label>Your Name</label><input type="text" placeholder="Full name"></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+        </div>
+        <div class="form-group"><label>Phone / WhatsApp</label><input type="tel" placeholder="+256 700 000 000"></div>
+        <div class="form-group"><label>Message (Optional)</label><textarea placeholder="A note or special dedication..." style="min-height:80px;"></textarea></div>
+
+        <h3 style="font-family:'Playfair Display',serif;color:var(--green-dark);margin-bottom:16px;">Transfer Options</h3>
+        <div class="payment-methods">
+          <div class="payment-method">
+            <div class="payment-method-icon">🏦</div>
+            <div class="payment-method-name">Bank Transfer</div>
+            <div class="payment-method-detail">Stanbic Bank</div>
+          </div>
+          <div class="payment-method">
+            <div class="payment-method-icon">📱</div>
+            <div class="payment-method-name">Mobile Money</div>
+            <div class="payment-method-detail">+256 0000000</div>
+          </div>
+          <div class="payment-method">
+            <div class="payment-method-icon">🌍</div>
+            <div class="payment-method-name">Western Union</div>
+            <div class="payment-method-detail">International</div>
+          </div>
+          <div class="payment-method">
+            <div class="payment-method-icon">💸</div>
+            <div class="payment-method-name">MoneyGram / Ria</div>
+            <div class="payment-method-detail">International</div>
+          </div>
+        </div>
+        <div style="margin-top:24px;">
+          <button class="btn-submit" onclick="handleDonate(event)">❤️ Complete Donation</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="bank-details">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--green-dark);margin-bottom:24px;">Bank Details</h3>
+          <div class="bank-row"><span class="bank-label">Account Name</span><span class="bank-value">MAGIDU</span></div>
+          <div class="bank-row"><span class="bank-label">Account Number</span><span class="bank-value" style="font-family:monospace;font-size:12px;">9000000000000000</span></div>
+          <div class="bank-row"><span class="bank-label">Swift Code</span><span class="bank-value">SBICUGKXXXX</span></div>
+          <div class="bank-row"><span class="bank-label">Bank Name</span><span class="bank-value">Stanbic Bank Uganda Ltd</span></div>
+          <div class="bank-row"><span class="bank-label">Branch</span><span class="bank-value">Mbale Branch</span></div>
+        </div>
+
+        <div style="background:var(--green-pale);border:1px solid var(--green-light);border-radius:var(--radius);padding:28px;margin-top:24px;">
+          <h4 style="font-family:'Playfair Display',serif;color:var(--green-dark);margin-bottom:14px;">📱 Also Accept Via</h4>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--white);border-radius:var(--radius-sm);">
+              <span style="font-size:22px;">🌍</span><div><div style="font-weight:700;font-size:14px;color:var(--green-dark);">Western Union</div><div style="font-size:12px;color:var(--text-light);">International transfers</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--white);border-radius:var(--radius-sm);">
+              <span style="font-size:22px;">💳</span><div><div style="font-weight:700;font-size:14px;color:var(--green-dark);">MoneyGram</div><div style="font-size:12px;color:var(--text-light);">International transfers</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--white);border-radius:var(--radius-sm);">
+              <span style="font-size:22px;">💸</span><div><div style="font-weight:700;font-size:14px;color:var(--green-dark);">Ria Money Transfer</div><div style="font-size:12px;color:var(--text-light);">International transfers</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--white);border-radius:var(--radius-sm);border:2px solid var(--gold);">
+              <span style="font-size:22px;">📱</span><div><div style="font-weight:700;font-size:14px;color:var(--green-dark);">Mobile Money</div><div style="font-size:12px;color:var(--text-light);">+256 0000000</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:var(--green-dark);border-radius:var(--radius);padding:28px;margin-top:24px;text-align:center;">
+          <div style="font-size:36px;margin-bottom:12px;">💬</div>
+          <h4 style="font-family:'Playfair Display',serif;color:var(--white);margin-bottom:10px;">Need Help Donating?</h4>
+          <p style="color:rgba(255,255,255,0.7);font-size:14px;margin-bottom:16px;">Our team is ready to assist you with your donation via WhatsApp.</p>
+          <a href="https://wa.me/256700000000" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#25D366;color:var(--white);font-weight:700;padding:12px 22px;border-radius:50px;text-decoration:none;font-size:14px;">
+            <svg width="18" height="18" viewBox="0 0 32 32" fill="white"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.36.63 4.58 1.73 6.5L3 29l6.72-1.7A13 13 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm5.82 18.06c-.32-.16-1.9-.94-2.19-1.04-.3-.1-.51-.16-.73.16-.22.32-.85 1.04-1.04 1.26-.19.22-.38.24-.7.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.57-1.87-1.76-2.19-.18-.32-.02-.49.14-.65.15-.14.32-.38.48-.57.16-.19.22-.32.32-.54.1-.22.05-.41-.03-.57-.08-.16-.73-1.76-1-2.41-.26-.63-.54-.54-.73-.55h-.62c-.22 0-.57.08-.87.41-.3.32-1.14 1.11-1.14 2.71s1.17 3.14 1.33 3.36c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.9-.78 2.17-1.53.27-.76.27-1.41.19-1.53-.08-.12-.3-.19-.62-.35z"/></svg>
+            WhatsApp Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="subscribe-strip"><div><h3>Stay Connected with MRAU</h3><p>Get updates and inspiring stories straight to your inbox.</p></div><div class="subscribe-form"><input type="email" class="subscribe-input" placeholder="Your email address"><button class="btn-subscribe">Subscribe ✉</button></div></div>
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><div class="nav-logo-icon">MRAU</div><div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--white);">Muslim Relief Aid Uganda</div></div><p>Serving vulnerable communities with compassion, dignity, and lasting support across Eastern Uganda.</p><div class="footer-social"><a href="https://facebook.com" target="_blank">f</a><a href="https://twitter.com" target="_blank">𝕏</a><a href="https://instagram.com" target="_blank">▣</a><a href="https://youtube.com" target="_blank">▶</a></div></div>
+      <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#" onclick="showPage('about')">About Us</a></li><li><a href="#" onclick="showPage('donate')">Give Donation</a></li><li><a href="#" onclick="showPage('appeals')">Our Appeals</a></li><li><a href="#" onclick="showPage('involved')">Get Involved</a></li><li><a href="#" onclick="showPage('blog')">News & Blog</a></li></ul></div>
+      <div class="footer-col"><h4>Appeals</h4><ul><li><a href="#" onclick="showPage('appeals')">Qurban Program</a></li><li><a href="#" onclick="showPage('appeals')">Mosque Support</a></li><li><a href="#" onclick="showPage('appeals')">Water Well</a></li><li><a href="#" onclick="showPage('appeals')">Education Fund</a></li><li><a href="#" onclick="showPage('appeals')">Ramadan Relief</a></li></ul></div>
+      <div class="footer-col"><h4>Get in Touch</h4><div class="footer-contact-item"><span class="footer-contact-icon">📍</span><span class="footer-contact-text">P.O. Box 1234, Mbale, Uganda</span></div><div class="footer-contact-item"><span class="footer-contact-icon">📞</span><span class="footer-contact-text">+256 700 000 000</span></div><div class="footer-contact-item"><span class="footer-contact-icon">✉</span><span class="footer-contact-text">info@giveandbless.org</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Muslim Relief Aid Uganda. All rights reserved.</p><p style="color:rgba(255,255,255,0.35);">Serving Humanity with Compassion</p></div>
+  </footer>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  const pages = ['home','about','appeals','programs','involved','blog','donate'];
+
+  function showPage(id) {
+    pages.forEach(p => {
+      document.getElementById('page-'+p).classList.remove('active');
+      const nav = document.getElementById('nav-'+p);
+      if (nav) nav.classList.remove('active');
+    });
+    document.getElementById('page-'+id).classList.add('active');
+    const nav = document.getElementById('nav-'+id);
+    if (nav) nav.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return false;
+  }
+
+  function toggleMenu() {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobile-menu').classList.remove('open');
+  }
+
+  function selectAmount(btn, val) {
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    document.getElementById('custom-amount-wrap').style.display = val === 'custom' ? 'block' : 'none';
+  }
+
+  function handleVolunteer(e) {
+    e.preventDefault();
+    const btn = e.target;
+    btn.textContent = '✅ Application Submitted! We\'ll be in touch.';
+    btn.style.background = 'var(--green-bright)';
+    btn.disabled = true;
+  }
+
+  function handleDonate(e) {
+    e.preventDefault();
+    const btn = e.target;
+    btn.textContent = '✅ Thank You! We\'ll confirm your donation shortly.';
+    btn.style.background = 'var(--green-bright)';
+    btn.disabled = true;
+  }
+
+  // Prevent default on all nav links
+  document.querySelectorAll('a[href="#"]').forEach(a => {
+    a.addEventListener('click', e => e.preventDefault());
+  });
+</script>
+</body>
+</html>
